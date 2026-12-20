@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Q1",
+      "prompt": {
+        "en": "How did you choose tests around thresholds?"
+      },
+      "answer": "for rating points, I use unittest's subtest to parameterize the input, I put an emphasis on boundary conditions, for rating points, I tested that 1 returns 40, 2 returns 30... and for value points, I used the same method to test that 0 cents and 9999 cents returns 0, 10000 and 49999 returns 15, and for age points, I had 0 and 29 days return 25, 179"
+    },
+    {
+      "id": "q2",
+      "title": "Q2",
+      "prompt": {
+        "en": "How would policy versioning preserve explainability for past decisions?"
+      },
+      "answer": "since our in memory decision engine is stateless, if someone need to trace back the exact rule that results in a past decision, I would save the policy with a version number in a database, and add a field references the policy number in the decision so that when we want to explain that, we can extract that version number, compare it with the specific policy to enable auditability. The past decision record needs to be stored in a db as well to enable tracability. "
+    },
+    {
+      "id": "q3",
+      "title": "Q3",
+      "prompt": {
+        "en": "How would you distinguish invalid input from a policy rejection in metrics?"
+      },
+      "answer": "in my project, the invalid input returns a ServiceError(400, \"invalid_input\"), and we formulate its result as  {result: None, error: \"invalid_input\"} and returned along with the other results. and whether policy approval and policy rejection is treated as {result: result, error: None} and returned as well. for metrics, I would atomically increment a counter for invalid input metric when I encounter a invalid input result and increment a counter for normal results. And in addition, iterable exceptions needs to be accounted individually as well. "
+    }
+  ]
+}
